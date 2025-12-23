@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primera Partida – Dédalo’s</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2b1b0f">
+<style>
+body{
+ margin:0;
+ font-family: Arial, sans-serif;
+ background: radial-gradient(circle at top, #2b1b0f, #000);
+ color:#f5e9c8;
+ text-align:center;
+}
+.screen{display:none;padding:22px;max-width:640px;margin:auto;}
+.active{display:block;}
+h1,h2{color:#e6c15a;}
+button{
+ background:#8b0000;
+ color:white;
+ border:none;
+ border-radius:12px;
+ padding:14px 22px;
+ margin:10px;
+ font-size:18px;
+}
+.card{
+ background:#1a120b;
+ border:2px solid #e6c15a;
+ border-radius:14px;
+ padding:18px;
+ margin:14px 0;
+}
+.small{font-size:0.9em;color:#ddd;}
+</style>
+</head>
+<body>
+
+<div id="intro" class="screen active">
+<h1>DÉDALO’S</h1>
+<div class="card">
+<p>Hace mucho tiempo, un inventor muy listo llamado <b>Dédalo</b> construyó el laberinto más grande del mundo.</p>
+<p>Dentro vive el <b>Minotauro</b>, que también está perdido.</p>
+<p>Tú y tus amigos sois <b>exploradores</b>.</p>
+<button onclick="go('goal')">Continuar</button>
+</div>
+</div>
+
+<div id="goal" class="screen">
+<div class="card">
+<h2>Objetivo</h2>
+<p>🏆 Gana el primer explorador que llegue a una <b>salida</b> del laberinto.</p>
+<button onclick="go('turn')">¿Qué hago en mi turno?</button>
+</div>
+</div>
+
+<div id="turn" class="screen">
+<div class="card">
+<h2>Tu turno</h2>
+<p>En tu turno haces <b>3 acciones diferentes</b>:</p>
+<p>🧱 Colocar una loseta<br>👣 Moverte<br>🤜 Empujar</p>
+<p class="small">❌ No puedes repetir la misma acción 3 veces.</p>
+<button onclick="go('special')">Losetas especiales</button>
+</div>
+</div>
+
+<div id="special" class="screen">
+<div class="card">
+<h2>Losetas especiales</h2>
+<p>⭐ Estrellas: se colocan encima si tienen más estrellas.</p>
+<p>💥 Derrumbe: bloquea una salida.</p>
+<p>🐂 Minotauro: aparece y se mueve cuando sale su loseta.</p>
+<button onclick="go('players')">Empezar partida</button>
+</div>
+</div>
+
+<div id="players" class="screen">
+<div class="card">
+<h2>¿Cuántos jugadores sois?</h2>
+<button onclick="start(3)">3</button>
+<button onclick="start(4)">4</button>
+<button onclick="start(5)">5</button>
+<button onclick="start(6)">6</button>
+</div>
+</div>
+
+<div id="game" class="screen">
+<h2 id="turnTitle"></h2>
+<div class="card">
+<p>Acciones restantes: <b id="actions">3</b></p>
+<button onclick="useAction()">Usar acción</button>
+<button onclick="endTurn()">Terminar turno</button>
+</div>
+</div>
+
+<script>
+let players=0, current=1, actions=3;
+
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function start(p){
+ players=p;
+ current=1;
+ actions=3;
+ go('game');
+ update();
+}
+
+function update(){
+ document.getElementById('turnTitle').innerText='Turno del Explorador '+current;
+ document.getElementById('actions').innerText=actions;
+}
+
+function useAction(){
+ if(actions>0){
+  actions--;
+  update();
+ }
+}
+
+function endTurn(){
+ current++;
+ if(current>players) current=1;
+ actions=3;
+ update();
+}
+</script>
+
+</body>
+</html>
